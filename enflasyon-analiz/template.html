@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkiye Enflasyon Analiz ve Tahmin Sistemi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<nav><strong>Türkiye Enflasyon Analizi</strong><span><a href="#harita">Isı haritası</a><a href="#trend">Grafikler</a><a href="#karsilastir">Karşılaştır</a><a href="#tahmin">Tahmin</a><a href="#hesapla">Hesapla</a></span></nav>
+<header><h1 id="headline"></h1><p>2015’ten bugüne fiyat artışını inceleyin, yılları karşılaştırın ve gelecek 12 ayın model tahminini görün.</p></header>
+<main><dl id="stats"></dl>
+  <section id="harita"><h2>Aylık enflasyonun ısı haritası</h2><p>Renk koyulaştıkça o ayki fiyat artışı yükselir (%).</p><div class="scroll"><table id="heat"></table></div></section>
+  <section id="trend"><h2>Yıllık ve aylık enflasyon</h2><div class="bar" id="range"><button data-n="12">Son 1 yıl</button><button data-n="36">Son 3 yıl</button><button data-n="0" aria-pressed="true">Tümü</button></div><div class="chart"><canvas id="annual"></canvas></div><div class="chart"><canvas id="monthly"></canvas></div></section>
+  <section id="karsilastir"><h2>Yılları karşılaştır</h2>
+    <label>Birinci yıl <select id="y1"></select></label> <label>İkinci yıl <select id="y2"></select></label>
+    <div class="chart"><canvas id="compare"></canvas></div>
+    <h2>Ekonomik göstergeler</h2>
+    <label>Gösterge <select id="ind"><option value="usd">Dolar kuru (TL)</option><option value="eur">Euro kuru (TL)</option><option value="ucret">Brüt asgari ücret (TL)</option><option value="bist">BİST 100</option></select></label>
+    <div class="chart"><canvas id="indicator"></canvas></div></section>
+  <section id="tahmin"><h2>Gelecek 12 ayın tahmini</h2><p id="note"></p><div class="chart"><canvas id="forecast"></canvas></div>
+    <div class="cols"><div class="scroll"><table id="ftable"></table></div><div class="scroll"><table id="scores"></table></div></div></section>
+  <section id="hesapla"><h2>Enflasyon hesaplayıcı</h2><p>Geçmişteki bir tutarın, seçtiğiniz aydaki karşılığını TÜFE ile hesaplayın.</p>
+    <div class="bar"><label>Tutar (TL) <input id="amount" type="number" min="0" step="any" value="1000"></label>
+    <label>Başlangıç <select id="from"></select></label> <label>Bitiş <select id="to"></select></label></div>
+    <output id="result" aria-live="polite"></output></section>
+</main>
+<footer>Kaynaklar: TÜİK verileri (TCMB tablosu) ve proje veri seti. Tahminler eğitim amaçlıdır, yatırım tavsiyesi değildir.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>/*JS*/</script>
+</body>
+</html>
