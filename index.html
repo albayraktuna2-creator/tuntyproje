@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkiye Enflasyon Analiz ve Tahmin Sistemi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav><strong>Türkiye Enflasyon Analizi</strong><span><a href="#trend">Grafikler</a><a href="#karsilastir">Karşılaştır</a><a href="#tahmin">Tahmin</a></span></nav>
+  <h1 id="headline"></h1>
+  <dl id="stats"></dl>
+</header>
+<main>
+  <section><h2>Aylık enflasyonun ısı haritası</h2><p>Renk koyulaştıkça o ayki fiyat artışı yükselir (%).</p><div class="scroll"><table id="heat"></table></div></section>
+  <section id="trend"><h2>Yıllık ve aylık enflasyon</h2><div class="chart"><canvas id="annual"></canvas></div><div class="chart"><canvas id="monthly"></canvas></div></section>
+  <section id="karsilastir"><h2>Yılları karşılaştır</h2>
+    <label>Birinci yıl <select id="y1"></select></label> <label>İkinci yıl <select id="y2"></select></label>
+    <div class="chart"><canvas id="compare"></canvas></div>
+    <h2>Ekonomik göstergeler</h2>
+    <label>Gösterge <select id="ind"><option value="usd">Dolar kuru (TL)</option><option value="eur">Euro kuru (TL)</option><option value="ucret">Brüt asgari ücret (TL)</option><option value="bist">BİST 100</option></select></label>
+    <div class="chart"><canvas id="indicator"></canvas></div></section>
+  <section id="tahmin"><h2>Gelecek 12 ayın tahmini</h2><p id="note"></p><div class="chart"><canvas id="forecast"></canvas></div>
+    <div class="cols"><div class="scroll"><table id="ftable"></table></div><div class="scroll"><table id="scores"></table></div></div></section>
+</main>
+<footer>Kaynaklar: TÜİK verileri (TCMB tablosu) ve proje veri seti. Tahminler eğitim amaçlıdır, yatırım tavsiyesi değildir.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
